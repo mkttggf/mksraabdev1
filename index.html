@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر الصور - تعديل القياسات والجودة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>محرر الصور</h1>
+            <p class="subtitle">عدّل قياسات وحجم وجودة صورك بسهولة</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">اسحب الصورة هنا أو اضغط للاختيار</p>
+                    <p class="upload-hint">يدعم جميع الصيغ: JPG, PNG, WebP, GIF, BMP</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="editor-section" id="editorSection" style="display: none;">
+                <div class="preview-container">
+                    <div class="image-wrapper">
+                        <canvas id="previewCanvas"></canvas>
+                    </div>
+                    <div class="image-info">
+                        <span id="originalInfo"></span>
+                        <span id="newInfo"></span>
+                    </div>
+                </div>
+
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label for="widthInput">العرض (بكسل)</label>
+                        <div class="input-group">
+                            <input type="number" id="widthInput" min="1" placeholder="العرض">
+                            <button class="lock-btn" id="lockAspect" title="قفل النسبة">🔒</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="heightInput">الارتفاع (بكسل)</label>
+                        <input type="number" id="heightInput" min="1" placeholder="الارتفاع">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="presetSelect">دقة جاهزة</label>
+                        <select id="presetSelect">
+                            <option value="custom">مخصص</option>
+                            <option value="4k">4K Ultra HD (3840 × 2160)</option>
+                            <option value="2k">2K QHD (2560 × 1440)</option>
+                            <option value="1080p">Full HD (1920 × 1080)</option>
+                            <option value="720p">HD (1280 × 720)</option>
+                            <option value="480p">SD (854 × 480)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="qualitySlider">الجودة: <span id="qualityValue">85</span>%</label>
+                        <input type="range" id="qualitySlider" min="1" max="100" value="85">
+                        <div class="slider-labels">
+                            <span>منخفضة</span>
+                            <span>عالية</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="formatSelect">صيغة الملف</label>
+                        <select id="formatSelect">
+                            <option value="jpeg">JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="sizeDisplay">حجم الملف</label>
+                        <div class="size-display" id="sizeDisplay">--</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="downloadBtn">تحميل الصورة</button>
+                        <button class="btn btn-secondary" id="resetBtn">إعادة تعيين</button>
+                        <button class="btn btn-secondary" id="newImageBtn">صورة جديدة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>محمد السراب dev</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
